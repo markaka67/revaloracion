@@ -1,0 +1,8 @@
+# The site is a plain static HTML/CSS/JS project stored inside MARCOEVALUACION.zip.
+# There is no framework or package manager: the build only unpacks the archive.
+# The php/ and SQL/ folders are excluded because Netlify can't run PHP, and
+# publishing them would expose server source and the database dump. Without them,
+# the app switches to its static mode (login, reviews and favorites are hidden).
+[build]
+  command = "rm -rf dist && unzip -q -o MARCOEVALUACION.zip -d dist -x 'MARCOEVALUACION/php/*' 'MARCOEVALUACION/SQL/*'"
+  publish = "dist/MARCOEVALUACION"
